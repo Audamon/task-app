@@ -1,5 +1,6 @@
-import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from "typeorm";
-import  {Task} from './Task'
+import { Entity, PrimaryGeneratedColumn, Column, OneToMany, BeforeInsert } from "typeorm";
+import  {Task} from './Task';
+import bcrypt from 'bcrypt';
 
 @Entity()
 export class User {
@@ -14,4 +15,12 @@ export class User {
 
     @OneToMany(() => Task, (task) => task.owner)
     tasks!: Task[];
+
+    @BeforeInsert()
+    async hashPassword() {
+        this.passwordHash = await bcrypt.hash(this.passwordHash, 10)
+    }
+    async comparePassword(password: string) {
+        return bcrypt.compare(password, this.passwordHash);
+    }
 }

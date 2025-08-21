@@ -8,9 +8,8 @@
     "dev": "tsx watch src/server.ts",
     "build": "rimraf dist && tsc",
     "start": "node dist/server.js",
-
-     "migration:generate": "tsx ./node_modules/typeorm/cli.js migration:generate ./src/migrations/Init -d ./src/database/data-source.ts",
-  "migration:run": "tsx ./node_modules/typeorm/cli.js migration:run -d ./src/database/data-source.ts",
+    "migration:generate": "tsx ./node_modules/typeorm/cli.js migration:generate ./src/migrations/Init -d ./src/database/data-source.ts",
+    "migration:run": "tsx ./node_modules/typeorm/cli.js migration:run -d ./src/database/data-source.ts",
     "migration:revert": " tsx ./node_modules/typeorm/cli.js typeorm migration:revert -d ./src/database/data-source.ts"
   },
   "keywords": [],
@@ -30,8 +29,10 @@
     "zod": "^4.0.17"
   },
   "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.3",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/morgan": "^1.9.10",
     "@types/node": "^24.3.0",
     "@typescript-eslint/eslint-plugin": "^8.40.0",
