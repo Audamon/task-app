@@ -3,7 +3,11 @@ import { z } from 'zod';
 import { AppDataSource } from "../database/data-source";
 import { Task } from "../entities/Task";
 
+import { authMiddleware } from "../middlewares/auth";
+
 const router = Router();
+
+router.use(authMiddleware);
 const repo = () => AppDataSource.getRepository(Task);
 const createSchema = z.object({title: z.string().min(1)});
 const updateSchema = z.object({
